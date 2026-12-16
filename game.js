@@ -184,6 +184,7 @@ const upgrades=[
 ];
 const hues=['Menta','Coral','Lavanda','Miel','Cielo'];
 const titles={bag:['bag','Mochila'],shop:['shop','Tienda'],bait:['worm','Cebos'],book:['book','Diario de pesca'],quest:['quest','Retos'],profile:['star','Mi personaje'],settings:['gear','Ajustes'],pause:['bob','Pausa'],map:['sun','Lago Trébol'],catch:['star','¡Buena pesca!'],detail:['book','Ficha de especie']};
+const captures=n=>n+(n===1?' captura':' capturas');
 function moneyBar(txt){return '<div class="split"><b>'+txt+'</b><span class="tag">'+money(s.coins)+'</span></div>'}
 let detail,confirmSale=false;
 function body(){
@@ -206,7 +207,7 @@ function body(){
   h+='<h3>Cebos permanentes</h3>'+baitList();
  }else if(screen==='bait')h=moneyBar('Elige un cebo')+baitList()+'<p>El cebo aumenta la probabilidad de atraer sus especies favoritas. Puedes reutilizarlo en cada lance.</p>';
  else if(screen==='book'){
-  h='<div class="split"><b>'+species.filter(f=>s.caught[f.id]).length+' / 12 especies</b><small>'+s.total+' capturas · '+s.rare+' raras o mejores</small></div><div class="grid">';
+  h='<div class="split"><b>'+species.filter(f=>s.caught[f.id]).length+' / 12 especies</b><small>'+captures(s.total)+' · '+s.rare+(s.rare===1?' rara o mejor':' raras o mejores')+'</small></div><div class="grid">';
   for(const f of species){
    const n=s.caught[f.id];
    h+='<button class="slot" data-do="fish-'+f.id+'">'+pic(f,!n)+'<b>'+(n?f.name:'???')+'</b><small>'+(n?(s.best[f.id]?weight(s.best[f.id]):'× '+n):zones[f.z])+'</small></button>'
@@ -216,12 +217,12 @@ function body(){
   const f=detail,n=s.caught[f.id];
   h='<div class="center"><div class="burst">'+pic(f,!n)+'</div><h3>'+(n?f.name:'Especie por descubrir')+'</h3><p>'+rarity[f.r]+' · '+weight(f.min)+' – '+weight(f.max)+'</p></div>'+
   row(icon(baitIcon[f.b]),baits[f.b],zones[f.z]+' · '+['6 a 13 m','14 a 21 m','22 a 30 m'][f.z]+([4,10,11].includes(species.indexOf(f))?' · Mejor de noche':''))+
-  row(icon('quest'),(n||0)+' capturas','Récord personal · '+(s.best[f.id]?weight(s.best[f.id]):'Sin registro'))+button('book','Volver al diario',false,'chip full');
+  row(icon('quest'),captures(n||0),'Récord personal · '+(s.best[f.id]?weight(s.best[f.id]):'Sin registro'))+button('book','Volver al diario',false,'chip full');
  }else if(screen==='quest'){
   h=moneyBar('Premios del lago');
   quests().forEach(([name,d,n,m,v],i)=>h+=row(icon(s.claims.includes(i)?'star':'quest'),name,d+' · '+Math.min(n,m)+'/'+m,button('claim-'+i,s.claims.includes(i)?'Listo':(n>=m?'Cobrar ':'')+money(v),n<m||s.claims.includes(i))));
  }else if(screen==='profile'){
-  h='<div class="flex">'+[0,1].map(i=>button('avatar-'+i,portrait(!!i,s.color)+(i?'Mujer':'Hombre'),false,'slot avatar '+(s.girl===!!i?'selected':''))).join('')+'</div><h3 class="center">Atuendo · '+hues[s.color]+'</h3><div class="flex">'+['#59c9bb','#ff8877','#ae86ef','#ffcd38','#59b4ff'].map((c,i)=>'<button aria-label="'+hues[i]+'" data-do="color-'+i+'" class="swatch '+(i===s.color?'selected':'')+'" style="background:'+c+'" '+(lv()<i?'disabled':'')+'>'+(lv()<i?i:'')+'</button>').join('')+'</div><p class="center">Los colores se desbloquean al subir de nivel.</p>'+row(icon('star'),'Nivel '+lv()+' · '+s.xp+' XP',s.total+' capturas · '+s.sold+' ventas · '+s.released+' liberados');
+  h='<div class="flex">'+[0,1].map(i=>button('avatar-'+i,portrait(!!i,s.color)+(i?'Mujer':'Hombre'),false,'slot avatar '+(s.girl===!!i?'selected':''))).join('')+'</div><h3 class="center">Atuendo · '+hues[s.color]+'</h3><div class="flex">'+['#59c9bb','#ff8877','#ae86ef','#ffcd38','#59b4ff'].map((c,i)=>'<button aria-label="'+hues[i]+'" data-do="color-'+i+'" class="swatch '+(i===s.color?'selected':'')+'" style="background:'+c+'" '+(lv()<i?'disabled':'')+'>'+(lv()<i?i:'')+'</button>').join('')+'</div><p class="center">Los colores se desbloquean al subir de nivel.</p>'+row(icon('star'),'Nivel '+lv()+' · '+s.xp+' XP',captures(s.total)+' · '+s.sold+(s.sold===1?' venta · ':' ventas · ')+s.released+(s.released===1?' liberado':' liberados'));
  }else if(screen==='catch'){
   let p=recent,f=fish(p.id);
   h='<div class="center"><span class="tag">'+rarity[f.r]+' · +'+p.xp+' XP</span><div class="burst"><img class="prize" src="art/'+p.id+'.svg" alt=""></div><h3>'+f.name+' · '+weight(p.g)+'</h3><p>'+(p.fresh?'¡Nueva especie! ':p.record?'¡Nuevo récord! ':'')+(p.level?'¡Nivel '+lv()+'! ':'')+(bonus?'Lance preciso +25 %':'')+'</p></div>'+button('close','Guardar y seguir',false,'primary full')+'<div class="flex">'+button('cash','Vender '+money(p.value),false,'chip')+button('free','Liberar +8 XP',false,'chip')+'</div>';
