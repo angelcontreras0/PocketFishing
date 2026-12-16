@@ -1,25 +1,27 @@
-# 🎣 Pocket Fishing
+# Pocket Fishing
 
-Un minijuego cozy de pesca para navegador, diseñado para jugar unos minutos mientras esperas otra partida.
+[Jugar en el navegador](https://angelcontreras0.github.io/PocketFishing/)
 
-## Prototipo v0.1
-El prototipo local incluye pesca, rarezas, monedas, venta, mejoras y progreso guardado en el navegador.
+Un juego de pesca para ratos libres en el Lago Trébol. Funciona en computadora y teléfono. Para jugar en local, abre `index.html` o sirve este directorio con cualquier servidor de archivos estáticos.
 
-## Assets creados
-Se preparó un pack de **130 sprites** pixel art (PNG transparente, original y HD x4):
+## En el muelle
 
-- **characters**: personajes masculino/femenino, caminatas y poses de pesca.
-- **customization**: peinados, sombreros, ropa y accesorios.
-- **fish**: especies, tesoros y objetos encontrados.
-- **props**: cañas, anzuelo, flotador, monedas, decoraciones y efectos.
-- **manifest.json**: índice de los sprites.
+1. Mantén el botón de lanzamiento o la barra espaciadora. Suelta en la franja dorada para conseguir una bonificación. Un toque rápido lanza al centro del lago.
+2. Cuando la boya se hunda y aparezca la exclamación, vuelve a pulsar.
+3. Mantén para recoger y suelta cuando el pez tire. Llena la barra azul antes de que el sedal se rompa. Puedes activar el modo relajado en Ajustes.
+4. Guarda la captura, véndela o devuélvela al agua por experiencia. Si cambias de pestaña durante la pesca, la partida se pausa. Esc abre la pausa o cierra la ventana activa.
 
-**Pendiente de importar:** `PocketFishing.html` y los PNG del archivo `PocketFishing_Sprites_HD.zip` creado durante el desarrollo. Los archivos están disponibles en la conversación de ChatGPT donde se diseñó el juego.
+## Progreso
 
-## Próximos pasos
-1. Incorporar los PNG del pack a `assets/`.
-2. Convertir el prototipo HTML en `index.html`.
-3. Agregar selector de personaje y personalización.
-4. Activar GitHub Pages para jugar desde un enlace.
+El diario incluye 12 especies, pistas sobre sus hábitats y récords de peso. Cambia el cebo y la distancia del lance para encontrar peces distintos. Pulsa el nombre del lago para alternar entre día y noche. La tienda vende equipo y cebos permanentes. Los retos ofrecen monedas extra.
 
-> Los assets todavía requieren ajustes de alineación para personalización y animación.
+El progreso se guarda en el navegador en `pocketFishing.v2`. Si aún no existe, se importa la partida anterior de GitHub Pages desde `pocketFishing.v1` sin borrar ese registro. Las capturas antiguas conservan su valor base y no cuentan para récords de peso. Los datos no se sincronizan entre dispositivos.
+
+## Archivos
+
+- `game.js` gestiona la partida, los controles, el audio, los menús y el guardado.
+- `lake.js` dibuja el agua, el sedal y los movimientos de la caña.
+- `sprites.js` contiene las ilustraciones vectoriales de los pescadores y la interfaz.
+- `art/` contiene el escenario, las capturas y la tipografía Nunito con su licencia OFL.
+
+No se requieren bibliotecas externas ni un proceso de compilación.

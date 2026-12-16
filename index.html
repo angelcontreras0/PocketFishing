@@ -1,66 +1,47 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pocket Fishing 🎣</title><style>
-:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#4d493d;background:#f5efe1}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(#dcebdc,#f5efe1 70%)}button{font:inherit;cursor:pointer;touch-action:manipulation}
-main{max-width:1110px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
-h1{margin:0;font-size:clamp(27px,4vw,40px);color:#42685b}p{margin:.35rem 0}.subtitle{color:#78877a;font-size:14px}
-.pill{background:#fffdf6;border:2px solid #e4dfcc;border-radius:24px;padding:11px 16px;font-weight:bold}
-.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px}
-.panel{background:#fffdf6;border:2px solid #ded9c5;border-radius:22px;padding:17px;box-shadow:0 6px 0 #ded9c555}
-.scene{height:365px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(#bcdedc 0 39%,#8eb69a 39% 55%,#81bfc0 55%);border:3px solid #e1ebd6;isolation:isolate}
-.scene:before{content:"";position:absolute;top:45%;left:-12%;width:130%;height:90px;background:#d7c99c;border-radius:50%;transform:rotate(-3deg)}
-.sun{position:absolute;top:28px;right:45px;width:54px;height:54px;background:#fff3bd;border-radius:50%;box-shadow:0 0 36px #fff4c4}
-.cloud{position:absolute;top:55px;left:10%;color:#fffdf5;font-size:48px;opacity:.85}.cloud.second{left:65%;top:82px;font-size:31px}
-.water{position:absolute;inset:58% 0 0;background:repeating-linear-gradient(174deg,#77b8b9 0 16px,#8fc8c4 17px 22px);border-radius:50% 50% 0 0/17% 17% 0 0;animation:water 4s ease-in-out infinite alternate}
-@keyframes water{to{transform:translateY(8px)}}.dock{position:absolute;left:12%;top:49%;height:78px;width:125px;background:repeating-linear-gradient(0deg,#b78a60 0 20px,#8c684a 21px 24px);border:5px solid #7e6045;border-radius:5px;transform:rotate(-9deg);z-index:2}
-.avatar{position:absolute;left:17%;top:33%;font-size:70px;z-index:3;filter:drop-shadow(0 5px 0 #526a5e77)}.rod{position:absolute;left:32%;top:42%;font-size:55px;transform:rotate(-25deg);z-index:3}
-.bobber{position:absolute;left:58%;top:70%;font-size:31px;z-index:3;animation:bob 1.2s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(7px)}}.bobber.biting{animation:bite .22s infinite alternate;filter:drop-shadow(0 0 10px #ffdf81)}
-@keyframes bite{to{transform:translateY(16px) scale(1.25)}}.fish{position:absolute;left:75%;top:80%;font-size:37px;opacity:.65;animation:swim 8s ease-in-out infinite alternate}
-@keyframes swim{to{left:51%;transform:scaleX(-1)}}.reeds{position:absolute;right:4%;top:51%;font-size:40px}
-.controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}
-.btn{border:0;border-radius:13px;padding:13px 16px;background:#6a9a87;color:#fff;font-weight:800;box-shadow:0 4px 0 #477565;transition:transform .1s}
-.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #477565}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.secondary{background:#e9dfc8;box-shadow:0 4px 0 #c7baa0;color:#625742}.btn.gold{background:#d6a35d;box-shadow:0 4px 0 #a77a3d}
-.message{text-align:center;min-height:40px;padding:9px 0;color:#597568;font-weight:bold}.hint{text-align:center;color:#879083;font-size:12px}
-h2{margin:0 0 12px;color:#5b786b;font-size:19px}.tabs{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}.tab{border:2px solid #e6e0d0;background:#f2ede1;border-radius:11px;padding:9px 12px;color:#746a57}.tab.active{background:#749e89;color:white;border-color:#749e89}
-.item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee9dc;gap:10px}.item:last-child{border-bottom:0}
-.item small{display:block;color:#8a8e83;margin-top:3px}.item .emoji{font-size:29px;margin-right:8px}.item .info{flex:1}.item button{font-size:13px;padding:9px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#eef2e5;padding:12px 7px;text-align:center;border-radius:12px}.stat b{display:block;font-size:23px;color:#527969}.stat span{font-size:11px;color:#7e8779}
-.charpick{display:flex;gap:10px;justify-content:center;padding:9px}.char{border:2px solid #ddd8ca;background:#f6f3e8;border-radius:13px;padding:11px 24px;font-size:32px}.char.selected{border-color:#6b9b85;background:#e4f0df}
-footer{text-align:center;color:#9a9b88;font-size:12px;margin-top:16px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.scene{height:315px}.avatar{font-size:58px}.dock{left:7%}.rod{left:28%}main{padding:10px}}
-.avatar{top:31%;left:18%;font-size:initial}.avatar img{height:106px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 5px 2px #364d4850)}.char img{height:55px;width:auto;image-rendering:pixelated}.char{padding:7px 20px}.item .emoji{min-width:42px;display:flex;align-items:center;justify-content:center}</style></head><body><main><header><div><h1>🎣 Pocket Fishing</h1><p class="subtitle">Un ratito junto al lago. Sin prisa, sin estrés. 🌿</p></div><div class="pill">🪙 <span id="coins">0</span> monedas</div></header>
-<div class="layout"><section class="panel"><div class="scene" aria-label="Lago con tu personaje pescando"><div class="sun"></div><div class="cloud">☁</div><div class="cloud second">☁</div><div class="water"></div><div class="dock"></div><div class="avatar" id="avatar"><img src="assets/characters/male.png" alt="Personaje" draggable="false"></div><div class="rod">🎣</div><div class="bobber" id="bobber" hidden>🔴</div><div class="fish">🐟</div><div class="reeds">🌾</div></div>
-<div class="message" id="message" aria-live="polite">El lago está tranquilo. ¿Lanzamos la caña?</div><div class="controls"><button class="btn" id="cast">🎣 Lanzar caña</button><button class="btn gold" id="reel" disabled>✨ ¡PESCAR!</button></div><p class="hint">También puedes usar ESPACIO para lanzar o recoger.</p>
-<div class="stats"><div class="stat"><b id="total">0</b><span>Capturas totales</span></div><div class="stat"><b id="rare">0</b><span>Raros o mejores</span></div><div class="stat"><b id="level">1</b><span>Nivel de caña</span></div></div>
-<div class="panel" style="box-shadow:none;background:#f8f5eb"><h2>🧥 Tu personaje</h2><div class="charpick"><button class="char selected" id="boy" title="Personaje masculino"><img src="assets/characters/male.png" alt="Hombre"></button><button class="char" id="girl" title="Personaje femenino"><img src="assets/characters/female.png" alt="Mujer"></button></div><p class="hint">Selecciona tu personaje. Ya tenemos nuestros primeros sprites pixel art.</p></div>
-</section><aside class="panel"><div class="tabs"><button class="tab active" data-tab="bag">🐟 Mochila</button><button class="tab" data-tab="shop">🛠️ Mejoras</button><button class="tab" data-tab="collection">📖 Colección</button></div><h2 id="tabtitle">Tus capturas</h2><div id="content"></div></aside></div><footer>Hecho con cariño para ratitos libres · Guardado automático en este navegador 💚</footer></main>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), key='pocketFishing.v1';
-const fish=[{n:'Pececillo',e:'🐟',w:36,v:8,r:'Común'},{n:'Carpa',e:'🐠',w:25,v:15,r:'Común'},{n:'Trucha',e:'🐟',w:17,v:24,r:'Poco común'},{n:'Pez dorado',e:'🐡',w:10,v:45,r:'Raro'},{n:'Koi',e:'🐠',w:7,v:80,r:'Épico'},{n:'Pez estelar',e:'✨',w:1,v:250,r:'Legendario'}];
-let state={coins:0,gender:'boy',rod:1,bag:[],total:0,rare:0,seen:{}};try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&typeof old==='object')state={...state,...old};if(!Array.isArray(state.bag))state.bag=[]}catch(e){}
-let phase='idle',timer=null,escapeTimer=null,tab='bag';
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};
-const msg=s=>$('message').textContent=s;
-const choose=(g)=>{state.gender=g;$('avatar').innerHTML='<img src="assets/characters/'+(g==='girl'?'female':'male')+'.png" alt="Personaje" draggable="false">';$('boy').classList.toggle('selected',g==='boy');$('girl').classList.toggle('selected',g==='girl');save()};
-const clear=()=>{clearTimeout(timer);clearTimeout(escapeTimer);timer=null;escapeTimer=null};
-const reset=()=>{clear();phase='idle';$('bobber').hidden=true;$('bobber').classList.remove('biting');$('cast').disabled=false;$('reel').disabled=true};
-function cast(){if(phase!=='idle')return;phase='waiting';$('bobber').hidden=false;$('cast').disabled=true;msg('La boya flota... Escucha el agua 🌊');const wait=1300+Math.random()*2600;timer=setTimeout(()=>{phase='bite';$('bobber').classList.add('biting');$('reel').disabled=false;msg('¡PICÓ UNO! ¡Recoge rápido! ✨');escapeTimer=setTimeout(()=>{msg('El pez se escapó... ¡Otra vez será!');reset()},Math.min(3400,1800+state.rod*260))},wait)}
-function reel(){if(phase!=='bite')return;const total=fish.reduce((s,f)=>s+f.w+(f.r!=='Común'?(state.rod-1)*2:0),0);let roll=Math.random()*total,found=fish[0];for(const f of fish){roll-=f.w+(f.r!=='Común'?(state.rod-1)*2:0);if(roll<=0){found=f;break}}state.bag.push(found.n);state.total++;if(['Raro','Épico','Legendario'].includes(found.r))state.rare++;state.seen[found.n]=(state.seen[found.n]||0)+1;reset();msg('¡Conseguiste '+found.e+' '+found.n+'! ('+found.r+')');save();render()}
-function sell(one){const values=state.bag.map(n=>fish.find(f=>f.n===n)).filter(Boolean);if(!values.length)return;const chosen=one?values[0]:null;if(one){state.bag.splice(state.bag.indexOf(chosen.n),1);state.coins+=chosen.v}else{state.coins+=values.reduce((s,f)=>s+f.v,0);state.bag=[]}msg('¡Venta completada! 🪙');save();render()}
-function upgrade(){const cost=state.rod*85;if(state.rod>=5)return;if(state.coins<cost){msg('Todavía faltan monedas para esa caña.');return}state.coins-=cost;state.rod++;msg('¡Tu caña subió al nivel '+state.rod+'! 🎣');save();render()}
-function render(){$('coins').textContent=state.coins;$('total').textContent=state.total;$('rare').textContent=state.rare;$('level').textContent=state.rod;const el=$('content');el.replaceChildren();
-const row=(emoji,name,detail,action,label,disabled)=>{const outer=document.createElement('div');outer.className='item';const em=document.createElement('span');em.className='emoji';if((name.startsWith('Pececillo')||name.startsWith('Carpa')) && !name.startsWith('Pez desconocido')){const im=document.createElement('img');im.src='assets/fish/'+(name.startsWith('Pececillo')?'minnow':'carp')+'.png';im.alt='';im.style.cssText='width:48px;height:38px;object-fit:contain;image-rendering:pixelated';em.append(im)}else em.textContent=emoji;const info=document.createElement('div');info.className='info';const b=document.createElement('b');b.textContent=name;const sm=document.createElement('small');sm.textContent=detail;info.append(b,sm);outer.append(em,info);if(action){const btn=document.createElement('button');btn.className='btn secondary';btn.textContent=label;btn.disabled=!!disabled;btn.onclick=action;outer.append(btn)}el.append(outer)};
-if(tab==='bag'){$('tabtitle').textContent='Tus capturas';if(!state.bag.length)row('🪣','Mochila vacía','Pesca algo para llenarla.');else{const count={};state.bag.forEach(n=>count[n]=(count[n]||0)+1);for(const f of fish){if(count[f.n])row(f.e,f.n+' ×'+count[f.n],f.r+' · '+f.v+' monedas c/u')}}if(state.bag.length){const btn=document.createElement('button');btn.className='btn gold';btn.style.marginTop='12px';btn.textContent='🪙 Vender todo ('+state.bag.reduce((s,n)=>s+(fish.find(f=>f.n===n)?.v||0),0)+')';btn.onclick=()=>sell(false);el.append(btn)}}
-if(tab==='shop'){$('tabtitle').textContent='Tienda del lago';row('🎣','Caña nivel '+state.rod,state.rod>=5?'¡Mejora máxima!':'Mejora las probabilidades de peces especiales.',upgrade,state.rod>=5?'Máximo':'🪙 '+(state.rod*85),state.rod>=5||state.coins<state.rod*85);row('💡','Consejo','Vende tus peces para comprar mejores cañas.')}
-if(tab==='collection'){$('tabtitle').textContent='Tu colección';fish.forEach(f=>row(state.seen[f.n]?f.e:'❔',state.seen[f.n]?f.n:'Pez desconocido',f.r+' · Capturados: '+(state.seen[f.n]||0)))}
-}
-$('cast').onclick=cast;$('reel').onclick=reel;$('boy').onclick=()=>choose('boy');$('girl').onclick=()=>choose('girl');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();phase==='idle'?cast():phase==='bite'&&reel()}});
-choose(state.gender==='girl'?'girl':'boy');render();
-})();
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pocket Fishing · Lago Trébol</title>
+<link rel="icon" href="art/goldfish.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+ <section id="world" aria-label="Muelle del Lago Trébol">
+  <div id="lake"></div>
+  <canvas id="water" width="1800" height="1012"></canvas>
+  <svg preserveAspectRatio="none" id="actor" viewBox="0 0 900 506" stroke="#512e27" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <ellipse cx="221" cy="344" rx="58" ry="9" fill="#6e321c" opacity=".36" stroke="none"/>
+   <g id="person"></g><g id="gear"></g>
+  </svg>
+  <canvas id="line" width="1800" height="1012"></canvas>
+  <div id="alert" hidden>!</div>
+ </section>
+ <div id="skyshade"></div>
+ <header>
+  <button class="profile" data-go="profile" aria-label="Personaje y nivel"><span id="portrait"></span><span id="rank"></span></button>
+  <div class="logo" aria-label="Pocket Fishing"><div>Pocket</div><strong>Fishing</strong><i data-i="bob"></i></div>
+  <div class="cash"><button class="wallet" data-go="shop"><i data-i="coin"></i><span id="coins"></span></button><button class="round" data-go="settings" aria-label="Ajustes"><i data-i="gear"></i></button></div>
+ </header>
+ <button id="location" data-go="map"></button>
+ <nav>
+  <button data-go="bag"><i data-i="bag"></i><b>Mochila</b><em id="count"></em></button>
+  <button data-go="shop"><i data-i="shop"></i><b>Tienda</b></button>
+  <button data-go="book"><i data-i="book"></i><b>Diario</b></button>
+  <button data-go="quest"><i data-i="quest"></i><b>Retos</b><em id="ready"></em></button>
+ </nav>
+ <button id="equipment" data-go="bait"></button>
+ <div id="controls">
+  <div id="message" role="status" hidden></div>
+  <div id="meter" hidden><div id="metric"></div><div class="track"><div id="load"></div><div id="sweet"></div></div><div id="progress"><span></span></div></div>
+  <button id="action"></button>
+  <div id="hint"></div>
+ </div>
+ <button id="pause" class="round" data-go="pause" aria-label="Pausa y ayuda"><span id="pauseIcon"></span></button>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="panel" aria-labelledby="title"><section><div class="top"><h2 id="title"></h2><button class="round" id="close" aria-label="Cerrar"><i data-i="close"></i></button></div><article id="info"></article></section></dialog>
+</main>
+<script src="sprites.js"></script><script src="game.js"></script><script src="lake.js"></script>
+</body></html>
