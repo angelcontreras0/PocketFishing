@@ -17,7 +17,7 @@ const species=[
  ['eel','Anguila',3,2,2,810,4100,95,4],
  ['legendary_fish','Pez estelar',4,2,2,2100,12500,250,1.3]
 ].map(([id,name,r,z,b,min,max,v,w])=>({id,name,r,z,b,min,max,v,w}));
-const fish=id=>species.find(f=>f.id===id),pic=(f,hide=false)=>'<img class="'+(hide?'unknown':'')+'" src="art/'+f.id+'.png" alt="'+(hide?'Silueta':f.name)+'">';
+const fish=id=>species.find(f=>f.id===id),pic=(f,hide=false)=>'<img class="'+(hide?'unknown':'')+'" src="art/'+f.id+'.svg" alt="'+(hide?'Silueta':f.name)+'">';
 const weight=g=>g<1000?g+' g':(g/1000).toFixed(2)+' kg';
 const money=n=>icon('coin')+n.toLocaleString('es-MX');
 const key='pocketFishing.v2',num=x=>Number.isSafeInteger(x)&&x>=0?x:0;
@@ -90,7 +90,7 @@ function controls(){
  $('alert').hidden=phase!=='bite';$('message').hidden=true;
  $('controls').classList.toggle('playing',['aim','fight','bite','wait'].includes(phase));
 }
-function set(p){phase=p;elapsed=0;controls()}
+function set(p){phase=p;elapsed=0;controls();if(['bite','fight','aim'].includes(p))tick(0)}
 function release(){press=null;$('action').classList.remove('press')}
 function reset(){release();set('idle');hot=.13+Math.random()*.74}
 function fail(msg){reset();notify(msg);tone(380,.42,.06,110)}
@@ -133,7 +133,9 @@ function caught(){
  s.bag.push({id,g,value});s.xp+=xp;recent.level=before<lv();
  release();set('win');save();hud();jingle();splash();
 }
+let renderedMetric='';
 function meter(val,label,n,color){
+ if(renderedMetric===label+n)return;renderedMetric=label+n;
  $('metric').innerHTML='<span>'+label+'</span><span>'+n+'</span>';
  $('load').style.width=clamp(val,0,100)+'%';$('load').style.background=color;
 }
@@ -142,7 +144,7 @@ function tick(dt){
  if(phase==='aim'){
   power=.5-.5*Math.cos(elapsed*2.15);
   $('sweet').style.left=(hot-.09)*100+'%';$('sweet').style.width='18%';
-  meter(power*100,zones[Math.min(2,Math.floor(power*3))],Math.round(power*24+6)+' m','#55d9ed');
+  meter(power*100,zones[Math.min(2,Math.floor(power*3))],Math.floor(power*24+6)+' m','#55d9ed');
  }else if(phase==='flight'&&elapsed>=flight){
   set('wait');splash();tone(520,.19,.05,140);tone(300,.15,.04,700,.07);
   if(bonus)notify('¡Lance preciso! +25 % al valor');
@@ -169,7 +171,7 @@ function tick(dt){
   meter(ten,warning?'¡Suelta!':'Mantén pulsado','Tensión '+Math.round(ten)+'%',warning?'#ff7462':'#75e690');
   $('progress').firstChild.style.width=land+'%';
   $('action').classList.toggle('danger',warning);
-  $('action').lastChild.textContent=warning?'¡Suelta!':'Recoger';
+  const cue=warning?'¡Suelta!':'Recoger';if($('action').lastChild.textContent!==cue)$('action').lastChild.textContent=cue;
  }else if(phase==='win'&&elapsed>.6){reset();openPanel('catch')}
  if(phase!=='fight')$('action').classList.remove('danger')
 }
@@ -222,7 +224,7 @@ function body(){
   h='<div class="flex">'+[0,1].map(i=>button('avatar-'+i,portrait(!!i,s.color)+(i?'Mujer':'Hombre'),false,'slot avatar '+(s.girl===!!i?'selected':''))).join('')+'</div><h3 class="center">Atuendo · '+hues[s.color]+'</h3><div class="flex">'+['#59c9bb','#ff8877','#ae86ef','#ffcd38','#59b4ff'].map((c,i)=>'<button aria-label="'+hues[i]+'" data-do="color-'+i+'" class="swatch '+(i===s.color?'selected':'')+'" style="background:'+c+'" '+(lv()<i?'disabled':'')+'>'+(lv()<i?i:'')+'</button>').join('')+'</div><p class="center">Los colores se desbloquean al subir de nivel.</p>'+row(icon('star'),'Nivel '+lv()+' · '+s.xp+' XP',s.total+' capturas · '+s.sold+' ventas · '+s.released+' liberados');
  }else if(screen==='catch'){
   let p=recent,f=fish(p.id);
-  h='<div class="center"><span class="tag">'+rarity[f.r]+' · +'+p.xp+' XP</span><div class="burst"><img class="prize" src="art/'+p.id+'.png" alt=""></div><h3>'+f.name+' · '+weight(p.g)+'</h3><p>'+(p.fresh?'¡Nueva especie! ':p.record?'¡Nuevo récord! ':'')+(p.level?'¡Nivel '+lv()+'! ':'')+(bonus?'Lance preciso +25 %':'')+'</p></div>'+button('close','Guardar y seguir',false,'primary full')+'<div class="flex">'+button('cash','Vender '+money(p.value),false,'chip')+button('free','Liberar +8 XP',false,'chip')+'</div>';
+  h='<div class="center"><span class="tag">'+rarity[f.r]+' · +'+p.xp+' XP</span><div class="burst"><img class="prize" src="art/'+p.id+'.svg" alt=""></div><h3>'+f.name+' · '+weight(p.g)+'</h3><p>'+(p.fresh?'¡Nueva especie! ':p.record?'¡Nuevo récord! ':'')+(p.level?'¡Nivel '+lv()+'! ':'')+(bonus?'Lance preciso +25 %':'')+'</p></div>'+button('close','Guardar y seguir',false,'primary full')+'<div class="flex">'+button('cash','Vender '+money(p.value),false,'chip')+button('free','Liberar +8 XP',false,'chip')+'</div>';
  }else if(screen==='map'){
   h=row(icon('sun'),'De día','Cielo despejado',button('day','Día',!s.night))+row(icon('moon'),'De noche','Más bagres, anguilas y peces estelares',button('night','Noche',s.night))+'<p>La distancia del lance determina en qué zona pescas.</p>'+zones.map((z,i)=>row(icon('bob'),z+' · '+['6 a 13 m','14 a 21 m','22 a 30 m'][i],species.filter(f=>f.z===i).map(f=>f.name).join(', '))).join('');
  }else{

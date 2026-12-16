@@ -1,16 +1,16 @@
 'use strict';
 const water=$('water').getContext('2d'),line=$('line').getContext('2d');
-let mobile=false,shift=0,stretch=1,rodLen=178,near=385,far=752,scale=.91,gx,gy;
+let mobile=false,rodLen=178,near=385,far=752,scale=.91,gx,gy;
 const sin=Math.sin,cos=Math.cos,pi=Math.PI;
 function resize(){
  const w=$('game').clientWidth,h=$('game').clientHeight,ar=w/h;
  mobile=ar<=1.2;
  // Crop only sky and the water beyond the playable zone on wide windows.
  // Narrow windows extend the sky and the lake, preserving the dock proportions.
- const ww=mobile?Math.min(1.75*w,Math.max(1.28*w,1.13*h)):Math.max(w,1.68*h);
+ const ww=mobile?Math.min(1.75*w,Math.max(1.28*w,1.13*h)):Math.max(w,1.78*h);
  const wh=ww*506/900;
  const left=mobile?-ww*.124:Math.min(0,-(ww-w)*.21);
- const top=(h-wh)*(mobile?.48:.48);
+ const top=(h-wh)*(ar>1.8?.74:.48);
  const world=$('world');
  Object.assign(world.style,{left:left+'px',top:top+'px',width:ww+'px',height:wh+'px'});
  const right=(w-left)/ww*900;
@@ -36,7 +36,8 @@ const px=p=>near+p*(far-near),py=p=>357+31*sin(pi*p);
 function splash(){
  for(let i=0;i<16;i++){
   const v=(Math.random()-.5)*110;
-  drops.push({x:px(power),y:py(power),v,b:40+Math.random()*100,a:0})
+  const a=phase==="fight"?land*.01:phase==="win"?1:0;
+  drops.push({x:px(power)*(1-a)+348*a,y:py(power)+13*a,v,b:40+Math.random()*100,a:0})
  }
 }
 function gleam(c,x,y,z){
@@ -138,15 +139,19 @@ function pole(){
   stroke(c,[[bx,by-15],[bx,by]],'#4c2a1e',5);stroke(c,[[bx,by-14],[bx,by]],'#ff6340',2.5);
   ellipse(c,bx,by,8.6,10,'#48292a');ellipse(c,bx,by,6.7,8,'#ff5132');
   c.fillStyle='#fffad7';c.beginPath();c.arc(bx,by,6.8,0,pi);c.fill();ellipse(c,bx-2.5,by-4,2,1.4,'#ffebce')
- }else c.drawImage(images[target.id],bx-36,by-14,72,53);
+ }else if(images[target.id].naturalWidth)c.drawImage(images[target.id],bx-42,by-14,84,56);
  if(phase==='bite'){let e=$('alert');e.style.left=(bx/9-1.6)+'%';e.style.bottom=(100-by/5.06+4)+'%'}
 }
-const images={};for(const f of species){let i=new Image();i.src='art/'+f.id+'.png';images[f.id]=i}
-for(const c of [line,water])c.scale(2,2);
+const images={};for(const f of species){let i=new Image();i.src='art/'+f.id+'.svg';images[f.id]=i}
+const density=clamp(window.devicePixelRatio||1,1.35,2);
+for(const c of [line,water]){
+ c.canvas.width=Math.round(900*density);c.canvas.height=Math.round(506*density);
+ c.scale(density,density);
+}
 let last=performance.now();
 function frame(now){
  if(!screen&&!document.hidden){
-  const dt=clamp((now-last)/1000,0,.05);tick(dt);lake(dt);pole();
+  const dt=clamp((now-last)/1000,0,.15);tick(dt);lake(dt);pole();
  }
  last=now;requestAnimationFrame(frame)
 }

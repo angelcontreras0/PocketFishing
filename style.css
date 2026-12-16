@@ -121,3 +121,10 @@ h3,p{margin:.4em 0 .7em}p{font-size:.92em;line-height:1.35}small,.note{font-size
 @media(max-height:540px) and (min-aspect-ratio:6/5){
  #controls.playing #meter{left:62%;bottom:55dvh}
 }
+@media(min-aspect-ratio:2/1){
+ #controls{bottom:.45em}#hint{margin-top:.22em}
+}
+@media(max-aspect-ratio:6/5) and (max-height:690px){
+ #controls{bottom:5.1em}#controls.playing #meter{bottom:50dvh}
+ .logo{top:2.8em;font-size:1.35em}
+}
